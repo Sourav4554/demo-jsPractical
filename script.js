@@ -31,10 +31,11 @@ console.log(`number of proprties = ${Object.keys(obj).length}`);
 
 /**
   * 4.Merge two objects using object methods (no loops).
-	 const obj1 = { a: 1, b: 2 };
-	 const obj2 = { c: 3 };
+	
   */
-
+const obj1 = { a: 1, b: 2 };
+const obj2 = { c: 3 };
+console.log(Object.assign(obj1,obj2))
 /**
  * 5. Check whether a given property exists in an object.
 	const product = { name: "Phone", price: 12000 };
@@ -93,9 +94,14 @@ console.log(stringArray.join(" "));
 
 /**
  * 11. Remove duplicate values from an array.
-	[1, 2, 2, 3, 4, 4, 5]
+	
  */
 
+  const d=[1, 2, 2, 3, 4, 4, 5]
+
+  const dupe=d.filter((item,index,d)=>d.indexOf(item)===index)
+
+console.log(dupe)
 /**
  * 12.Sort an array of numbers in descending order.
  */
@@ -234,12 +240,13 @@ console.log(max);
 const str2 = "I love JavaScript and I love coding";
 const str2Array = str2.split(" ");
 const count5 = str2Array.reduce((acc, crr, index) => {
-    if(acc[crr]){
-    acc[crr]+=1
-    }else{
-    acc[crr]=1
-    }
-   //acc[crr]?acc[crr]+=1:acc[crr]=1
+  //   if(acc[crr]){
+  //   acc[crr]+=1
+  //   }else{
+  //   acc[crr]=1
+  //   }
+  //  //acc[crr]?acc[crr]+=1:acc[crr]=1
+   acc[crr]=(acc[crr] || 0)+1
     return acc
 }, {});
 
@@ -257,3 +264,42 @@ const a = [
 
 const above = a.filter((item) => item.age > 18);
 console.log(above);
+
+/**
+ *   28. Convert an object of prices into an array and apply 10% discount.
+*/
+const prices1 = {
+  apple: 120,
+  banana: 40,
+  orange: 60
+};
+
+const discount=Object.entries(prices1).map(([item,price])=>{
+ return {
+ item,
+ originalPrice:price,
+ newPrice:price-price*0.10
+ }
+})
+
+console.log(discount)
+
+/**
+ *  29. Find the most repeated character in a string.
+ */
+
+
+/**
+ * 30. From a string, return an array of words with length greater than 4.
+ */
+
+const s2='hrlllo ed errfr eee rtrtt'
+
+const st2Array=s2.split(' ')
+let newarr=[]
+for(let value of st2Array){
+ if(value.length>4){
+  newarr.push(value)
+ }
+}
+console.log(newarr)
